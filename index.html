@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My TG Shop</title>
+    <!-- Подключаем скрипт ТГ -->
+    <script src="https://telegram.org"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color); /* Цвета из ТГ */
+            color: var(--tg-theme-text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .shop-card {
+            background: var(--tg-theme-secondary-bg-color);
+            border-radius: 15px;
+            padding: 15px;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .shop-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        h2 { margin: 10px 0; font-size: 1.2rem; }
+        p { font-size: 0.9rem; opacity: 0.8; }
+
+        .btn {
+            background-color: var(--tg-theme-button-color);
+            color: var(--tg-theme-button-text-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        .btn:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+
+    <div class="shop-card">
+        <img src="https://placeholder.com" alt="Product">
+        <h2>Премиум Пароль</h2>
+        <p>Сверхсложный пароль для твоего бота</p>
+        <button class="btn" onclick="sendData('item_123')">Купить за 100₽</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp; // Инициализация ТГ
+        tg.expand(); // Развернуть на всё окно
+
+        function sendData(itemId) {
+            // Отправляем данные боту
+            let data = {
+                item_id: itemId,
+                status: "success"
+            };
+            tg.sendData(JSON.stringify(data)); // Это закроет Mini App и отправит текст боту
+        }
+    </script>
+</body>
+</html>
