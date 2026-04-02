@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Сигнал — Подключение</title>
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <!-- Сцена 1: Подключение -->
+  <div id="scene-connect" class="scene scene--active" aria-hidden="false">
+    <div class="connect__vignette" aria-hidden="true"></div>
+    <div class="connect__noise" id="noise-layer" aria-hidden="true"></div>
+
+    <div class="connect__ticker-wrap">
+      <div class="connect__ticker-label">ПЕРЕХВАТ · НЕИЗВЕСТНЫЙ КАНАЛ</div>
+      <div class="connect__ticker" id="ticker">
+        <div class="connect__ticker-inner" id="ticker-inner"></div>
+      </div>
+    </div>
+
+    <div class="connect__choices" id="connect-choices">
+      <button type="button" class="choice choice--warm" data-path="sympathy">
+        <span class="choice__tag">Начать передачу</span>
+        <span class="choice__text">«Я слышу тебя. Но кто ты и где находишься?»</span>
+      </button>
+      <button type="button" class="choice choice--cold" data-path="hacker">
+        <span class="choice__tag">Проверить протокол</span>
+        <span class="choice__text">«Соединение установлено. Назови свой идентификатор.»</span>
+      </button>
+    </div>
+
+    <p class="connect__audio-hint" id="audio-hint">Коснитесь экрана, чтобы включить звук среды</p>
+  </div>
+
+  <!-- Сцена 2a: Путь сочувствия -->
+  <div id="scene-sympathy" class="scene scene--sympathy" hidden aria-hidden="true">
+    <header class="sympathy__bar">
+      <span class="sympathy__dot"></span>
+      <span class="sympathy__title">Канал · голос</span>
+      <span class="sympathy__signal">● связь нестабильна</span>
+    </header>
+    <main class="sympathy__main">
+      <div class="sympathy__panel">
+        <div class="sympathy__avatar" aria-hidden="true">◇</div>
+        <div class="sympathy__stream" id="sympathy-stream"></div>
+      </div>
+      <div class="sympathy__input-row">
+        <input type="text" class="sympathy__input" id="sympathy-input" placeholder="Напишите ответ…" maxlength="200" />
+        <button type="button" class="sympathy__send" id="sympathy-send">Отправить</button>
+      </div>
+      <button type="button" class="story-continue" id="btn-breakthrough-sympathy" hidden>Дальше: прорыв связи</button>
+    </main>
+  </div>
+
+  <!-- Сцена «Прорыв связи» -->
+  <div id="scene-breakthrough" class="scene scene--breakthrough" hidden aria-hidden="true">
+    <div class="breakthrough__noise" aria-hidden="true"></div>
+    <div class="breakthrough__ticker-wrap">
+      <div class="breakthrough__ticker-label">ПРОРЫВ · НЕСТАБИЛЬНЫЙ КАНАЛ</div>
+      <div class="breakthrough__ticker">
+        <div class="breakthrough__ticker-inner" id="breakthrough-ticker-inner"></div>
+      </div>
+    </div>
+    <div class="breakthrough__choices" id="breakthrough-choices">
+      <button type="button" class="choice choice--control" data-bt-path="control">
+        <span class="choice__tag">Дистанционное подключение</span>
+        <span class="choice__text">«Попробуй направить камеру терминала на панель. Я попробую взломать её отсюда.»</span>
+      </button>
+      <button type="button" class="choice choice--trust" data-bt-path="trust">
+        <span class="choice__tag">Успокоить</span>
+        <span class="choice__text">«Тише. Не трогай ничего. Просто покажи мне, что ты видишь. Мы решим это вместе.»</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Глитч-вспышка при переходе -->
+  <div id="glitch-overlay" class="glitch-overlay" hidden aria-hidden="true"></div>
+
+  <!-- Миссия: синхронизация частот -->
+  <div id="scene-mission" class="scene scene--mission" hidden aria-hidden="true">
+    <header class="mission__bar">
+      <span class="mission__title">MISSION · FREQUENCY SYNC</span>
+      <span class="mission__path" id="mission-path-label">—</span>
+    </header>
+    <div class="mission__split">
+      <aside class="mission__portrait" aria-label="Она">
+        <div class="mission__portrait-glow"></div>
+        <div class="mission__portrait-face" aria-hidden="true"></div>
+        <p class="mission__portrait-caption">камера терминала · низкий свет</p>
+      </aside>
+      <main class="mission__terminal">
+        <div class="mission__terminal-head">
+          <pre class="mission__pre" id="mission-terminal-text">STATUS: ENCRYPTED LOCK
+ACTION: MATCH THE WAVEFORM TO DEPLOY LATCH</pre>
+          <p class="mission__ru" id="mission-terminal-ru">Статус: зашифрованный замок. Совместите форму волны, чтобы открыть защёлку.</p>
+        </div>
+        <div class="mission__canvas-wrap">
+          <canvas id="wave-canvas" width="320" height="160" aria-label="Волны: эталон и ваша настройка"></canvas>
+          <div class="mission__match" id="mission-match-hint">Подгоните амплитуду и частоту</div>
+        </div>
+        <div class="mission__controls">
+          <label class="mission__slider-label">
+            <span>Амплитуда</span>
+            <input type="range" id="slider-amp" min="0" max="100" value="50" />
+          </label>
+          <label class="mission__slider-label">
+            <span>Частота</span>
+            <input type="range" id="slider-freq" min="0" max="100" value="50" />
+          </label>
+        </div>
+        <button type="button" class="mission__boost" id="mission-boost">⚡ Усилить сигнал <span class="mission__stars">(5–10 ⭐)</span></button>
+        <div class="mission__her-stream" id="mission-her-stream" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Сцена 2b: Путь хакера -->
+  <div id="scene-hacker" class="scene scene--hacker" hidden aria-hidden="true">
+    <header class="hacker__bar">
+      <span class="hacker__sys">SYS://TERMINAL/REMOTE</span>
+      <span class="hacker__uid" id="hacker-uid">UID: —</span>
+    </header>
+    <main class="hacker__main">
+      <pre class="hacker__log" id="hacker-log"></pre>
+      <div class="hacker__cmdline">
+        <span class="hacker__prompt">&gt;</span>
+        <input type="text" class="hacker__input" id="hacker-input" spellcheck="false" autocomplete="off" />
+      </div>
+      <button type="button" class="story-continue story-continue--hacker" id="btn-breakthrough-hacker" hidden>Дальше: прорыв связи</button>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
